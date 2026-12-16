@@ -7,6 +7,8 @@ import finalDayImage from "./assets/images/dawn-of-the-final-day.webp";
 import finalDaySound from "./assets/sounds/panic-suspense.mp3";
 
 const TARGET_DATE = DateTime.local(2026, 12, 30).startOf("day");
+const PROGRESS_START = TARGET_DATE.startOf("year");
+const PROGRESS_DURATION_MS = TARGET_DATE.toMillis() - PROGRESS_START.toMillis();
 const UNIT_LENGTHS_IN_MS = {
 	days: 86_400_000,
 	hours: 3_600_000,
@@ -91,6 +93,7 @@ function renderCountdown(
 	onHoverStart,
 	onHoverEnd,
 ) {
+	const progress = Math.min(100, Math.max(0, (1 - total / PROGRESS_DURATION_MS) * 100));
 	const totalSeconds = Math.ceil(total / UNIT_LENGTHS_IN_MS.seconds);
 	const totalValues = {
 		days: Math.floor(total / UNIT_LENGTHS_IN_MS.days),
@@ -127,6 +130,19 @@ function renderCountdown(
 							onHoverEnd={onHoverEnd}
 						/>
 					))}
+				</div>
+				<div
+					className="countdown__progress"
+					role="progressbar"
+					aria-label="Progress through 2026"
+					aria-valuemin={0}
+					aria-valuemax={100}
+					aria-valuenow={Math.round(progress)}
+					aria-valuetext={`${progress.toFixed(1)}% of 2026 elapsed`}
+				>
+					<div className="countdown__progress-track">
+						<div className="countdown__progress-fill" style={{ width: `${progress}%` }} />
+					</div>
 				</div>
 				<p className={`countdown__seconds${selectedUnit ? " countdown__seconds--selected" : ""}`} aria-live="off">
 					{selectedDisplay}

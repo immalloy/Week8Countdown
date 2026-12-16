@@ -1,0 +1,273 @@
+@font-face {
+	font-family: "FunkinSovl";
+	src: url("./assets/fonts/fnf-options.otf") format("opentype");
+	font-display: swap;
+}
+
+:root {
+	font-family: "FunkinSovl", system-ui, sans-serif;
+	color: #17130b;
+	background: #f9cf51;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 0;
+	min-height: 100vh;
+	min-height: 100svh;
+	margin: 0;
+	overflow-x: clip;
+}
+
+.app-shell {
+	position: relative;
+	min-height: 100vh;
+	min-height: 100svh;
+	isolation: isolate;
+}
+
+.lab-shader__mask-defs {
+	position: fixed;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.lab-shader {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	clip-path: url("#lab-shader-corner-mask");
+	pointer-events: none;
+}
+
+.lab-shader__canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.lab-shader__shadow {
+	position: fixed;
+	inset: 0;
+	z-index: 2;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.lab-shader__shadow-path {
+	filter: blur(12px);
+}
+
+.page {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	place-items: center;
+	padding: clamp(1rem, min(5vw, 9vh), 4rem);
+	text-align: center;
+}
+
+.countdown {
+	width: min(100%, 56rem);
+}
+
+.countdown h1 {
+	margin: 0 0 clamp(0.5rem, 2.8vh, 1.25rem);
+	font-size: clamp(1.5rem, min(7vw, 12vh), 5rem);
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.countdown__title-link {
+	display: inline-block;
+	color: inherit;
+	text-decoration: none;
+	transform: scale(1);
+	transition: color 220ms ease-out, transform 220ms ease-out;
+}
+
+.countdown__title-link:hover,
+.countdown__title-link:focus-visible {
+	color: #07394D;
+	transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.countdown__title-link,
+	.countdown__unit-value,
+	.countdown__unit-label {
+		transition: none;
+	}
+}
+
+.countdown__units {
+	display: flex;
+	width: 100%;
+	flex-wrap: nowrap;
+	justify-content: center;
+	gap: clamp(0.05rem, 1vw, 0.75rem);
+}
+
+.countdown__unit {
+	display: inline-flex;
+	min-width: 0;
+	flex: 0 1 auto;
+	align-items: center;
+	gap: 0.12em;
+	padding: 0.35rem clamp(0.05rem, 0.75vw, 0.5rem);
+	border: 0;
+	color: inherit;
+	background: transparent;
+	font-family: inherit;
+	cursor: help;
+}
+
+.countdown__unit:hover,
+.countdown__unit:focus-visible,
+.countdown__unit--selected {
+	background: transparent;
+	outline: none;
+}
+
+.countdown__unit-value {
+	display: inline-block;
+	color: inherit;
+	font-size: clamp(0.7rem, min(5vw, 9vh), 3.25rem);
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum";
+	line-height: 1;
+	transform: scale(1);
+	transform-origin: center;
+	transition: color 220ms ease-out, transform 220ms ease-out;
+}
+
+.countdown__unit--number-hovered .countdown__unit-value {
+	color: #185C46;
+	transform: scale(1.15);
+}
+
+.countdown__unit-label {
+	font-size: clamp(0.55rem, min(2.4vw, 4.5vh), 1.4rem);
+	transform: scale(1);
+	transform-origin: center;
+	transition: color 220ms ease-out, transform 220ms ease-out;
+}
+
+.countdown__unit--number-hovered .countdown__unit-label {
+	color: #185C46;
+	transform: scale(1.15);
+}
+
+.countdown__seconds {
+	margin: clamp(0.5rem, 2.3vh, 1rem) 0 0;
+	font-family: inherit;
+	font-size: clamp(0.875rem, min(4vw, 7vh), 3rem);
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum";
+	text-wrap: balance;
+}
+
+.countdown__seconds--selected {
+	font-size: clamp(1rem, min(4vw, 7.2vh), 3.25rem);
+}
+
+.completion-transition {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: grid;
+	place-items: center;
+	padding: clamp(1rem, min(5vw, 9vh), 4rem);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.completion-transition::before {
+	position: absolute;
+	inset: 0;
+	background: #000000;
+	content: "";
+	opacity: 0;
+	transition: opacity 1s ease-in-out;
+}
+
+.completion-transition--active {
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.completion-transition--active::before {
+	opacity: 1;
+}
+
+.completion-transition__gif {
+	position: relative;
+	z-index: 1;
+	display: block;
+	width: min(100%, 56rem);
+	max-height: 80vh;
+	max-height: 80svh;
+	object-fit: contain;
+	opacity: 0;
+	transition: opacity 1s ease-in-out;
+}
+
+.completion-transition--active .completion-transition__gif {
+	opacity: 1;
+}
+
+.final-day-flash {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: grid;
+	place-items: center;
+	background: #000;
+	pointer-events: none;
+	animation: final-day-flash 2.5s linear forwards;
+}
+
+.final-day-flash img {
+	display: block;
+	width: min(100vw, calc(100vh * 16 / 9));
+	max-height: 100vh;
+	object-fit: contain;
+}
+
+.final-day-test {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 30;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid currentColor;
+	border-radius: 0.5rem;
+	color: #17130b;
+	background: #fff5cc;
+	font: 600 0.9rem system-ui, sans-serif;
+	cursor: pointer;
+}
+
+@keyframes final-day-flash {
+	0%,
+	40% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}

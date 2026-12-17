@@ -144,6 +144,7 @@ function renderCountdown(
 						<div className="countdown__progress-fill" style={{ width: `${progress}%` }} />
 					</div>
 				</div>
+				<p className="countdown__progress-label">{Math.round(progress)}% until Week 8</p>
 				<p className={`countdown__seconds${selectedUnit ? " countdown__seconds--selected" : ""}`} aria-live="off">
 					{selectedDisplay}
 				</p>

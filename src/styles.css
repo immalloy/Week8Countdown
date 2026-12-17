@@ -143,6 +143,12 @@ body {
 	background: linear-gradient(90deg, #107C9C 0%, #46A695 50%, #88D995 100%);
 }
 
+.countdown__progress-label {
+	margin: 0.4rem 0 0;
+	font-size: clamp(0.8rem, 1.8vw, 1rem);
+	line-height: 1.2;
+}
+
 .countdown__unit {
 	display: inline-flex;
 	min-width: 0;

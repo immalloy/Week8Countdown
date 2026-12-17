@@ -7,7 +7,7 @@ import finalDayImage from "./assets/images/dawn-of-the-final-day.webp";
 import finalDaySound from "./assets/sounds/panic-suspense.mp3";
 
 const TARGET_DATE = DateTime.local(2026, 12, 30).startOf("day");
-const PROGRESS_START = TARGET_DATE.minus({ days: 30 }).startOf("day");
+const PROGRESS_START = DateTime.local(2026, 10, 5).startOf("day");
 const PROGRESS_DURATION_MS = TARGET_DATE.toMillis() - PROGRESS_START.toMillis();
 const UNIT_LENGTHS_IN_MS = {
 	days: 86_400_000,
@@ -134,11 +134,11 @@ function renderCountdown(
 				<div
 					className="countdown__progress"
 					role="progressbar"
-					aria-label="Progress through the final 30 days"
+					aria-label="Progress since October 5, 2026"
 					aria-valuemin={0}
 					aria-valuemax={100}
 					aria-valuenow={Math.round(progress)}
-					aria-valuetext={`${progress.toFixed(1)}% of the final 30 days elapsed`}
+					aria-valuetext={`${progress.toFixed(1)}% of the countdown elapsed since October 5, 2026`}
 				>
 					<div className="countdown__progress-track">
 						<div className="countdown__progress-fill" style={{ width: `${progress}%` }} />

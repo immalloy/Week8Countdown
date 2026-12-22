@@ -6,7 +6,7 @@ import thanosGif from "./assets/images/check-steam-thanos.gif";
 import finalDayImage from "./assets/images/dawn-of-the-final-day.webp";
 import finalDaySound from "./assets/sounds/panic-suspense.mp3";
 
-const TARGET_DATE = DateTime.local(2026, 12, 30).startOf("day");
+const TARGET_DATE = DateTime.local(2027, 2, 14).startOf("day");
 const PROGRESS_START = DateTime.local(2026, 10, 5).startOf("day");
 const PROGRESS_DURATION_MS = TARGET_DATE.toMillis() - PROGRESS_START.toMillis();
 const UNIT_LENGTHS_IN_MS = {

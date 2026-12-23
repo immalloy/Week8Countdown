@@ -10,14 +10,17 @@ const TARGET_DATE = DateTime.local(2027, 2, 14).startOf("day");
 const PROGRESS_START = DateTime.local(2026, 10, 5).startOf("day");
 const PROGRESS_DURATION_MS = TARGET_DATE.toMillis() - PROGRESS_START.toMillis();
 const UNIT_LENGTHS_IN_MS = {
+	weeks: 604_800_000,
 	days: 86_400_000,
 	hours: 3_600_000,
 	minutes: 60_000,
 	seconds: 1_000,
 	deciseconds: 100,
 };
-const UNIT_NAMES = ["days", "hours", "minutes", "seconds", "deciseconds"];
+const UNIT_NAMES = ["months", "weeks", "days", "hours", "minutes", "seconds", "deciseconds"];
 const UNIT_ABBREVIATIONS = {
+	months: "mo",
+	weeks: "w",
 	days: "d",
 	hours: "h",
 	minutes: "m",
@@ -88,15 +91,29 @@ function CountdownUnit({ unit, value, selected, onHoverStart, onHoverEnd }) {
 }
 
 function renderCountdown(
-	{ total, days, hours, minutes, seconds, milliseconds },
+	{ total, milliseconds },
 	selectedUnit,
 	onHoverStart,
 	onHoverEnd,
 ) {
 	const progress = Math.min(100, Math.max(0, (1 - total / PROGRESS_DURATION_MS) * 100));
-	const totalSeconds = Math.ceil(total / UNIT_LENGTHS_IN_MS.seconds);
+	const current = TARGET_DATE.minus({ milliseconds: Math.max(0, total) });
+	const months = Math.max(0, Math.floor(TARGET_DATE.diff(current, "months").months));
+	const afterMonths = TARGET_DATE.diff(current.plus({ months }));
+	const weeks = Math.floor(afterMonths.as("weeks"));
+	const afterWeeks = afterMonths.minus({ weeks });
+	const days = Math.floor(afterWeeks.as("days"));
+	const afterDays = afterWeeks.minus({ days });
+	const hours = Math.floor(afterDays.as("hours"));
+	const afterHours = afterDays.minus({ hours });
+	const minutes = Math.floor(afterHours.as("minutes"));
+	const afterMinutes = afterHours.minus({ minutes });
+	const seconds = Math.floor(afterMinutes.as("seconds"));
+	const totalSeconds = Math.ceil(Math.max(0, total) / UNIT_LENGTHS_IN_MS.seconds);
 	const totalValues = {
-		days: Math.floor(total / UNIT_LENGTHS_IN_MS.days),
+		months,
+		weeks: Math.floor(Math.max(0, total) / UNIT_LENGTHS_IN_MS.weeks),
+		days: Math.floor(Math.max(0, total) / UNIT_LENGTHS_IN_MS.days),
 		hours: Math.floor(total / UNIT_LENGTHS_IN_MS.hours),
 		minutes: Math.floor(total / UNIT_LENGTHS_IN_MS.minutes),
 		seconds: totalSeconds,
@@ -106,21 +123,23 @@ function renderCountdown(
 	const selectedLabel = selectedUnit ?? "seconds";
 	const selectedDisplay = `${numberFormatter.format(selectedValue)} ${selectedLabel.slice(0, -1)}${selectedValue === 1 ? "" : "s"} remaining`;
 	const countdownValues = {
+		months,
+		weeks,
 		days,
 		hours,
 		minutes,
 		seconds,
-		deciseconds: Math.floor(milliseconds / 100),
+		deciseconds: Math.floor(Math.max(0, milliseconds) / 100),
 	};
 
 	return (
 		<main className="page">
 			<section className="countdown" aria-labelledby="page-title">
 				<h1 id="page-title">
-					Days Until <a className="countdown__title-link" href="https://www.youtube.com/watch?v=NpkgrxZWJhs" target="_blank" rel="noopener noreferrer">Week 8</a>
+					Time Until <a className="countdown__title-link" href="https://www.youtube.com/watch?v=NpkgrxZWJhs" target="_blank" rel="noopener noreferrer">Week 8</a>
 				</h1>
 				<div className="countdown__units" role="group" aria-label="Countdown units">
-					{UNIT_NAMES.map((unit) => (
+					{UNIT_NAMES.filter((unit) => unit !== "months" || countdownValues.months > 0).map((unit) => (
 						<CountdownUnit
 							key={unit}
 							unit={unit}
